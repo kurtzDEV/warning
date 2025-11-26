@@ -1,0 +1,137 @@
+{
+  "name": "warningbypass",
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "installCommand": "npm install --production=false",
+  "devCommand": "npm run dev",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "off"
+        },
+        {
+          "key": "X-Download-Options",
+          "value": "noopen"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' https://warningbypass.com https://www.warningbypass.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://warningbypass.com https://www.warningbypass.com https://knsuygwxuoqbkdpzdcqd.supabase.co; style-src 'self' 'unsafe-inline' https://warningbypass.com https://www.warningbypass.com https://fonts.googleapis.com; font-src 'self' https://warningbypass.com https://www.warningbypass.com https://fonts.gstatic.com; img-src 'self' data: https: blob: https://warningbypass.com https://www.warningbypass.com; connect-src 'self' https://warningbypass.com https://www.warningbypass.com https://knsuygwxuoqbkdpzdcqd.supabase.co https://api.discord.com wss://knsuygwxuoqbkdpzdcqd.supabase.co; frame-src 'self' https://warningbypass.com https://www.warningbypass.com; object-src 'none'; base-uri 'self' https://warningbypass.com https://www.warningbypass.com; form-action 'self' https://warningbypass.com https://www.warningbypass.com; upgrade-insecure-requests; block-all-mixed-content;"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "require-corp"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Origin-Agent-Cluster",
+          "value": "?1"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/http://(.*)",
+      "destination": "https://warningbypass.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "http://warningbypass.com/(.*)",
+      "destination": "https://warningbypass.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "http://www.warningbypass.com/(.*)",
+      "destination": "https://www.warningbypass.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "https://warningbypass.vercel.app/(.*)",
+      "destination": "https://warningbypass.com/$1",
+      "permanent": true
+    }
+  ],
+  "functions": {},
+  "regions": ["iad1", "sfo1", "lhr1", "hnd1", "syd1"],
+  "public": false,
+  "github": {
+    "enabled": false
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  }
+}

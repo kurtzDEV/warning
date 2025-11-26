@@ -1,0 +1,87 @@
+{
+  "security": {
+    "headers": {
+      "enabled": true,
+      "strictTransportSecurity": {
+        "maxAge": 63072000,
+        "includeSubDomains": true,
+        "preload": true
+      },
+      "contentSecurityPolicy": {
+        "enabled": true,
+        "reportOnly": false
+      },
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "xXSSProtection": "1; mode=block"
+    },
+    "rateLimiting": {
+      "enabled": true,
+      "windowMs": 60000,
+      "maxRequests": 100,
+      "skipSuccessfulRequests": false,
+      "skipFailedRequests": false
+    },
+    "botProtection": {
+      "enabled": true,
+      "blockedUserAgents": [
+        "bot",
+        "crawler",
+        "spider",
+        "scraper",
+        "curl",
+        "wget"
+      ]
+    },
+    "ddosProtection": {
+      "enabled": true,
+      "threshold": 1000,
+      "windowMs": 60000
+    },
+    "ipFiltering": {
+      "enabled": false,
+      "whitelist": [],
+      "blacklist": []
+    },
+    "ssl": {
+      "enforced": true,
+      "redirectHttp": true,
+      "minTlsVersion": "1.2"
+    },
+    "cors": {
+      "enabled": true,
+      "allowedOrigins": [
+        "https://warningbypass.com",
+        "https://www.warningbypass.com",
+        "https://warningbypass.vercel.app"
+      ],
+      "allowedMethods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+      "allowedHeaders": ["Content-Type", "Authorization"],
+      "credentials": true
+    },
+    "logging": {
+      "enabled": true,
+      "level": "error",
+      "logSecurityEvents": true,
+      "logFailedLogins": true,
+      "logSuspiciousActivity": true
+    }
+  },
+  "monitoring": {
+    "enabled": true,
+    "uptimeMonitoring": true,
+    "performanceMonitoring": true,
+    "errorTracking": true,
+    "alerting": {
+      "enabled": true,
+      "channels": ["email", "webhook"]
+    }
+  },
+  "backup": {
+    "enabled": true,
+    "frequency": "daily",
+    "retention": 30
+  }
+}
+
+

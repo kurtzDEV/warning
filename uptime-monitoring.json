@@ -1,0 +1,131 @@
+{
+  "monitoring": {
+    "enabled": true,
+    "domains": [
+      {
+        "domain": "warningbypass.com",
+        "protocol": "https",
+        "port": 443,
+        "path": "/",
+        "expectedStatus": 200,
+        "checkInterval": 60,
+        "timeout": 10,
+        "regions": ["us-east", "us-west", "eu-west", "asia-east", "asia-southeast"]
+      },
+      {
+        "domain": "www.warningbypass.com",
+        "protocol": "https",
+        "port": 443,
+        "path": "/",
+        "expectedStatus": 200,
+        "checkInterval": 60,
+        "timeout": 10,
+        "regions": ["us-east", "us-west", "eu-west", "asia-east", "asia-southeast"]
+      }
+    ],
+    "alerts": {
+      "enabled": true,
+      "channels": [
+        {
+          "type": "email",
+          "address": "admin@warningbypass.com",
+          "events": ["downtime", "ssl_expiring", "high_latency"]
+        },
+        {
+          "type": "webhook",
+          "url": "https://hooks.slack.com/your-webhook-url",
+          "events": ["downtime", "ssl_expiring"]
+        }
+      ],
+      "thresholds": {
+        "downtime": {
+          "duration": 60,
+          "consecutiveFailures": 3
+        },
+        "highLatency": {
+          "ms": 2000
+        },
+        "sslExpiring": {
+          "days": 30
+        }
+      }
+    },
+    "uptimeTarget": {
+      "percentage": 99.99,
+      "monthly": true
+    },
+    "healthChecks": [
+      {
+        "name": "homepage",
+        "url": "https://warningbypass.com",
+        "method": "GET",
+        "expectedStatus": 200,
+        "expectedBody": null,
+        "checkSSL": true
+      },
+      {
+        "name": "api_health",
+        "url": "https://warningbypass.com/api/health",
+        "method": "GET",
+        "expectedStatus": 200,
+        "expectedBody": "ok",
+        "checkSSL": true
+      }
+    ],
+    "performance": {
+      "enabled": true,
+      "metrics": [
+        "response_time",
+        "dns_lookup",
+        "ssl_handshake",
+        "time_to_first_byte",
+        "total_load_time"
+      ],
+      "thresholds": {
+        "responseTime": 1000,
+        "totalLoadTime": 3000
+      }
+    },
+    "ssl": {
+      "enabled": true,
+      "checkInterval": 3600,
+      "alertBeforeExpiry": 30,
+      "minTlsVersion": "1.2"
+    }
+  },
+  "externalServices": {
+    "uptimeRobot": {
+      "enabled": false,
+      "apiKey": "your_uptimerobot_api_key",
+      "monitors": [
+        {
+          "friendly_name": "WarningBypass Main",
+          "url": "https://warningbypass.com",
+          "type": "https",
+          "interval": 60
+        }
+      ]
+    },
+    "pingdom": {
+      "enabled": false,
+      "apiKey": "your_pingdom_api_key",
+      "checks": [
+        {
+          "name": "WarningBypass",
+          "hostname": "warningbypass.com",
+          "type": "http",
+          "resolution": 1
+        }
+      ]
+    }
+  },
+  "notifications": {
+    "onDowntime": true,
+    "onRecovery": true,
+    "onSSLExpiring": true,
+    "onHighLatency": true,
+    "dailyReport": true,
+    "weeklyReport": true
+  }
+}
+
